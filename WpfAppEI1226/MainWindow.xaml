@@ -1,0 +1,461 @@
+﻿<Window x:Class="WpfAppEI1226.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RehearsalBaseDB — Управление репетиционной базой" Height="780" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="0,0,0,10">
+        <TabControl Margin="10">
+
+            <!-- 1. КЛИЕНТЫ И ГРУППЫ (Client, MusicBand) -->
+            <TabItem Header="Клиенты и группы">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="290"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadClientsAndBandsBtn" Content="Загрузить клиентов и группы" Width="210" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadClientsAndBandsBtn_Click"/>
+
+                        <TextBlock Grid.Row="1" Text="Клиенты (Client):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="ClientsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,10" SelectionMode="Single" SelectionChanged="ClientsDataGrid_SelectionChanged"/>
+
+                        <TextBlock Grid.Row="3" Text="Музыкальные группы (MusicBand):" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <DataGrid Grid.Row="4" Name="BandsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="BandsDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="КЛИЕНТ (Client)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="ФИО:" Margin="5,4,5,0"/>
+                            <TextBox Name="ClientFullNameTxt" Margin="5"/>
+                            <TextBlock Text="Телефон:" Margin="5,4,5,0"/>
+                            <TextBox Name="ClientPhoneTxt" Margin="5"/>
+                            <TextBlock Text="Соцсеть / мессенджер (необяз.):" Margin="5,4,5,0"/>
+                            <TextBox Name="ClientSocialTxt" Margin="5"/>
+                            <TextBlock Text="Скидка (0–100%):" Margin="5,4,5,0"/>
+                            <TextBox Name="ClientDiscountTxt" Margin="5" Text="0"/>
+
+                            <Button Name="AddClientBtn" Content="Добавить клиента" Height="28" Margin="5,8,5,0" Click="AddClientBtn_Click"/>
+                            <Button Name="UpdateClientBtn" Content="Сохранить клиента" Height="28" Margin="5,4,5,0" Background="#FFDDDDDD" Click="UpdateClientBtn_Click"/>
+                            <Button Name="DeleteClientBtn" Content="Удалить клиента" Height="28" Margin="5,4,5,10" Background="#FFDDDDDD" Click="DeleteClientBtn_Click"/>
+
+                            <Separator Margin="10,5,10,5" Background="#CCCCCC"/>
+
+                            <TextBlock Text="МУЗЫКАЛЬНАЯ ГРУППА (MusicBand)" FontWeight="Bold" TextAlignment="Center" Margin="5,5,5,5" Foreground="#333333"/>
+                            <TextBlock Text="Название группы:" Margin="5,4,5,0"/>
+                            <TextBox Name="BandNameTxt" Margin="5"/>
+                            <TextBlock Text="Жанр (необяз.):" Margin="5,4,5,0"/>
+                            <TextBox Name="BandGenreTxt" Margin="5"/>
+                            <TextBlock Text="Участников (&gt;= 1):" Margin="5,4,5,0"/>
+                            <TextBox Name="BandMembersTxt" Margin="5" Text="1"/>
+                            <TextBlock Text="Скидка группы (0–100%):" Margin="5,4,5,0"/>
+                            <TextBox Name="BandDiscountTxt" Margin="5" Text="0"/>
+
+                            <Button Name="AddBandBtn" Content="Добавить группу" Height="28" Margin="5,8,5,0" Click="AddBandBtn_Click"/>
+                            <Button Name="UpdateBandBtn" Content="Сохранить группу" Height="28" Margin="5,4,5,0" Background="#FFDDDDDD" Click="UpdateBandBtn_Click"/>
+                            <Button Name="DeleteBandBtn" Content="Удалить группу" Height="28" Margin="5,4,5,10" Background="#FFDDDDDD" Click="DeleteBandBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 2. БРОНИРОВАНИЯ (Booking) -->
+            <TabItem Header="Бронирования">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadBookingsBtn" Content="Загрузить бронирования" Width="180" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadBookingsBtn_Click"/>
+                        <TextBlock Grid.Row="1" Text="Бронирования (Booking):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="BookingsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="BookingsDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="БРОНИРОВАНИЕ (Booking)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="Клиент:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BookClientCmb" Margin="5" DisplayMemberPath="FullName" SelectedValuePath="ClientID"/>
+
+                            <TextBlock Text="Группа (необяз.):" Margin="5,4,5,0"/>
+                            <Grid Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox Name="BookBandCmb" Grid.Column="0" DisplayMemberPath="BandName" SelectedValuePath="BandID"/>
+                                <Button Name="ClearBookBandBtn" Grid.Column="1" Content="✕" Width="25" Margin="3,0,0,0" ToolTip="Очистить группу (NULL)" Click="ClearBookBandBtn_Click"/>
+                            </Grid>
+
+                            <TextBlock Text="Комната:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BookRoomCmb" Margin="5" DisplayMemberPath="RoomName" SelectedValuePath="RoomID"/>
+
+                            <TextBlock Text="Тариф:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BookTariffCmb" Margin="5" DisplayMemberPath="TariffName" SelectedValuePath="TariffID"/>
+
+                            <TextBlock Text="Администратор:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BookAdminCmb" Margin="5" DisplayMemberPath="FullName" SelectedValuePath="StaffID"/>
+
+                            <TextBlock Text="Начало (ГГГГ-ММ-ДД ЧЧ:ММ:СС):" Margin="5,4,5,0"/>
+                            <TextBox Name="BookStartTxt" Margin="5"/>
+
+                            <TextBlock Text="Окончание (ГГГГ-ММ-ДД ЧЧ:ММ:СС):" Margin="5,4,5,0"/>
+                            <TextBox Name="BookEndTxt" Margin="5"/>
+
+                            <TextBlock Text="Статус:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BookStatusCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Запланировано"/>
+                                <ComboBoxItem Content="Завершено"/>
+                                <ComboBoxItem Content="Отменено"/>
+                                <ComboBoxItem Content="Неявка"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Стоимость (&gt;= 0):" Margin="5,4,5,0"/>
+                            <TextBox Name="BookTotalCostTxt" Margin="5" Text="0"/>
+
+                            <Button Name="AddBookingBtn" Content="Добавить бронирование" Height="30" Margin="5,10,5,0" Click="AddBookingBtn_Click"/>
+                            <Button Name="UpdateBookingBtn" Content="Сохранить бронирование" Height="30" Margin="5,5,5,0" Background="#FFDDDDDD" Click="UpdateBookingBtn_Click"/>
+                            <Button Name="DeleteBookingBtn" Content="Удалить бронирование" Height="30" Margin="5,5,5,10" Background="#FFDDDDDD" Click="DeleteBookingBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. АРЕНДА ОБОРУДОВАНИЯ (BookingEquipment) -->
+            <TabItem Header="Аренда оборудования">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadBookingEquipBtn" Content="Загрузить аренду оборудования" Width="215" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadBookingEquipBtn_Click"/>
+                        <TextBlock Grid.Row="1" Text="Аренда оборудования по бронированиям (BookingEquipment):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="BookingEquipDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="BookingEquipDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="АРЕНДА ОБОРУДОВАНИЯ (BookingEquipment)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="Бронирование (BookingID):" Margin="5,4,5,0"/>
+                            <ComboBox Name="BeBookingCmb" Margin="5" DisplayMemberPath="DisplayInfo" SelectedValuePath="BookingID"/>
+
+                            <TextBlock Text="Оборудование:" Margin="5,4,5,0"/>
+                            <ComboBox Name="BeEquipCmb" Margin="5" DisplayMemberPath="DisplayInfo" SelectedValuePath="EquipmentID"/>
+
+                            <TextBlock Text="Количество (&gt;= 1):" Margin="5,4,5,0"/>
+                            <TextBox Name="BeQtyTxt" Margin="5" Text="1"/>
+
+                            <TextBlock Text="Примечание о состоянии (необяз.):" Margin="5,4,5,0"/>
+                            <TextBox Name="BeNoteTxt" Margin="5"/>
+
+                            <Button Name="AddBeBtn" Content="Добавить запись" Height="30" Margin="5,10,5,0" Click="AddBeBtn_Click"/>
+                            <Button Name="UpdateBeBtn" Content="Сохранить запись" Height="30" Margin="5,5,5,0" Background="#FFDDDDDD" Click="UpdateBeBtn_Click"/>
+                            <Button Name="DeleteBeBtn" Content="Удалить запись" Height="30" Margin="5,5,5,10" Background="#FFDDDDDD" Click="DeleteBeBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 4. ЗВУКОЗАПИСЬ (RecordingSession) -->
+            <TabItem Header="Звукозапись">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadRecordingsBtn" Content="Загрузить сессии звукозаписи" Width="215" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadRecordingsBtn_Click"/>
+                        <TextBlock Grid.Row="1" Text="Сессии звукозаписи (RecordingSession):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="RecordingsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="RecordingsDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="СЕССИЯ ЗВУКОЗАПИСИ (RecordingSession)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="Бронирование (BookingID):" Margin="5,4,5,0"/>
+                            <ComboBox Name="RecBookingCmb" Margin="5" DisplayMemberPath="DisplayInfo" SelectedValuePath="BookingID"/>
+
+                            <TextBlock Text="Звукорежиссер:" Margin="5,4,5,0"/>
+                            <ComboBox Name="RecEngineerCmb" Margin="5" DisplayMemberPath="FullName" SelectedValuePath="StaffID"/>
+
+                            <TextBlock Text="Режим записи:" Margin="5,4,5,0"/>
+                            <ComboBox Name="RecModeCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Поканальная live-запись"/>
+                                <ComboBoxItem Content="Студийный трекинг с наложением"/>
+                                <ComboBoxItem Content="Запись стереопары"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Формат аудио:" Margin="5,4,5,0"/>
+                            <TextBox Name="RecFormatTxt" Margin="5" Text="WAV 24-bit/48 kHz"/>
+
+                            <TextBlock Text="Количество каналов (1–64):" Margin="5,4,5,0"/>
+                            <TextBox Name="RecChannelsTxt" Margin="5" Text="16"/>
+
+                            <TextBlock Text="Постобработка:" Margin="5,4,5,0"/>
+                            <ComboBox Name="RecPostProcCmb" Margin="5" SelectedIndex="1">
+                                <ComboBoxItem Content="Без обработки / выгрузка стемов"/>
+                                <ComboBoxItem Content="Выгрузка стемов"/>
+                                <ComboBoxItem Content="Редакция и баланс"/>
+                                <ComboBoxItem Content="Полное сведение и мастеринг"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Ссылка на материалы (необяз.):" Margin="5,4,5,0"/>
+                            <TextBox Name="RecLinkTxt" Margin="5"/>
+
+                            <TextBlock Text="Статус сессии:" Margin="5,4,5,0"/>
+                            <ComboBox Name="RecStatusCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Запланирована"/>
+                                <ComboBoxItem Content="В работе у звукорежиссера"/>
+                                <ComboBoxItem Content="Материалы выданы"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Стоимость записи (&gt;= 0):" Margin="5,4,5,0"/>
+                            <TextBox Name="RecCostTxt" Margin="5" Text="0"/>
+
+                            <Button Name="AddRecBtn" Content="Добавить сессию" Height="30" Margin="5,10,5,0" Click="AddRecBtn_Click"/>
+                            <Button Name="UpdateRecBtn" Content="Сохранить сессию" Height="30" Margin="5,5,5,0" Background="#FFDDDDDD" Click="UpdateRecBtn_Click"/>
+                            <Button Name="DeleteRecBtn" Content="Удалить сессию" Height="30" Margin="5,5,5,10" Background="#FFDDDDDD" Click="DeleteRecBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 5. ПЛАТЕЖИ (Payment) -->
+            <TabItem Header="Платежи">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadPaymentsBtn" Content="Загрузить платежи" Width="170" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadPaymentsBtn_Click"/>
+                        <TextBlock Grid.Row="1" Text="Платежи (Payment):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="PaymentsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="PaymentsDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="ПЛАТЕЖ (Payment)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="Бронирование (BookingID):" Margin="5,4,5,0"/>
+                            <ComboBox Name="PayBookingCmb" Margin="5" DisplayMemberPath="DisplayInfo" SelectedValuePath="BookingID"/>
+
+                            <TextBlock Text="Дата оплаты (ГГГГ-ММ-ДД ЧЧ:ММ:СС):" Margin="5,4,5,0"/>
+                            <TextBox Name="PayDateTxt" Margin="5"/>
+
+                            <TextBlock Text="Способ оплаты:" Margin="5,4,5,0"/>
+                            <ComboBox Name="PayMethodCmb" Margin="5" SelectedIndex="1">
+                                <ComboBoxItem Content="Наличные"/>
+                                <ComboBoxItem Content="Банковская карта"/>
+                                <ComboBoxItem Content="Безналичный перевод"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Тип платежа:" Margin="5,4,5,0"/>
+                            <ComboBox Name="PayTypeCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Предоплата"/>
+                                <ComboBoxItem Content="Окончательный расчет"/>
+                                <ComboBoxItem Content="Доплата за сведение"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Сумма (&gt; 0):" Margin="5,4,5,0"/>
+                            <TextBox Name="PayAmountTxt" Margin="5"/>
+
+                            <Button Name="AddPaymentBtn" Content="Добавить платеж" Height="30" Margin="5,10,5,0" Click="AddPaymentBtn_Click"/>
+                            <Button Name="UpdatePaymentBtn" Content="Сохранить платеж" Height="30" Margin="5,5,5,0" Background="#FFDDDDDD" Click="UpdatePaymentBtn_Click"/>
+                            <Button Name="DeletePaymentBtn" Content="Удалить платеж" Height="30" Margin="5,5,5,10" Background="#FFDDDDDD" Click="DeletePaymentBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 6. СПРАВОЧНИКИ (RehearsalRoom, Tariff, Equipment) -->
+            <TabItem Header="Справочники">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadAllRefsBtn" Content="Загрузить справочники" Width="175" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadAllRefsBtn_Click"/>
+
+                        <TextBlock Grid.Row="1" Text="Комнаты (RehearsalRoom):" FontWeight="Bold" Margin="0,2,0,3"/>
+                        <DataGrid Grid.Row="2" Name="RoomsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,6" SelectionMode="Single" SelectionChanged="RoomsDataGrid_SelectionChanged"/>
+
+                        <TextBlock Grid.Row="3" Text="Тарифы (Tariff):" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <DataGrid Grid.Row="4" Name="TariffsDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,6" SelectionMode="Single" SelectionChanged="TariffsDataGrid_SelectionChanged"/>
+
+                        <TextBlock Grid.Row="5" Text="Оборудование (Equipment):" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <DataGrid Grid.Row="6" Name="EquipDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="EquipDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="КОМНАТА (RehearsalRoom)" FontWeight="Bold" TextAlignment="Center" Margin="5,8,5,4" Foreground="#333333"/>
+                            <TextBlock Text="Наименование:" Margin="5,3,5,0"/>
+                            <TextBox Name="RoomNameTxt" Margin="5"/>
+                            <TextBlock Text="Тип помещения:" Margin="5,3,5,0"/>
+                            <ComboBox Name="RoomTypeCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Репетиционный зал"/>
+                                <ComboBoxItem Content="Репетиционный зал с линией поканальной записи"/>
+                                <ComboBoxItem Content="Студийное тон-ателье"/>
+                            </ComboBox>
+                            <TextBlock Text="Площадь (кв. м &gt; 0):" Margin="5,3,5,0"/>
+                            <TextBox Name="RoomAreaTxt" Margin="5"/>
+                            <TextBlock Text="Макс. вместимость (&gt;= 1):" Margin="5,3,5,0"/>
+                            <TextBox Name="RoomCapTxt" Margin="5"/>
+                            <TextBlock Text="Базовое оборудование:" Margin="5,3,5,0"/>
+                            <TextBox Name="RoomBaseEquipTxt" Margin="5" Height="34" TextWrapping="Wrap"/>
+                            <TextBlock Text="Доступность:" Margin="5,3,5,0"/>
+                            <ComboBox Name="RoomAvailCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Доступна"/>
+                                <ComboBoxItem Content="На обслуживании"/>
+                            </ComboBox>
+                            <Button Name="AddRoomBtn" Content="Добавить комнату" Height="26" Margin="5,5,5,0" Click="AddRoomBtn_Click"/>
+                            <Button Name="UpdateRoomBtn" Content="Сохранить комнату" Height="26" Margin="5,3,5,0" Background="#FFDDDDDD" Click="UpdateRoomBtn_Click"/>
+                            <Button Name="DeleteRoomBtn" Content="Удалить комнату" Height="26" Margin="5,3,5,8" Background="#FFDDDDDD" Click="DeleteRoomBtn_Click"/>
+
+                            <Separator Margin="10,3,10,3" Background="#CCCCCC"/>
+
+                            <TextBlock Text="ТАРИФ (Tariff)" FontWeight="Bold" TextAlignment="Center" Margin="5,5,5,3" Foreground="#333333"/>
+                            <TextBlock Text="Наименование:" Margin="5,3,5,0"/>
+                            <TextBox Name="TariffNameTxt" Margin="5"/>
+                            <TextBlock Text="Категория услуги:" Margin="5,3,5,0"/>
+                            <ComboBox Name="TariffCatCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Репетиция"/>
+                                <ComboBoxItem Content="Репетиция с поканальной записью"/>
+                                <ComboBoxItem Content="Студийная запись"/>
+                            </ComboBox>
+                            <TextBlock Text="Ставка/час (&gt; 0):" Margin="5,3,5,0"/>
+                            <TextBox Name="TariffRateTxt" Margin="5"/>
+                            <TextBlock Text="Временной интервал:" Margin="5,3,5,0"/>
+                            <TextBox Name="TariffIntervalTxt" Margin="5"/>
+                            <TextBlock Text="Мин. часов (&gt;= 1):" Margin="5,3,5,0"/>
+                            <TextBox Name="TariffMinHoursTxt" Margin="5" Text="1"/>
+                            <Button Name="AddTariffBtn" Content="Добавить тариф" Height="26" Margin="5,5,5,0" Click="AddTariffBtn_Click"/>
+                            <Button Name="UpdateTariffBtn" Content="Сохранить тариф" Height="26" Margin="5,3,5,0" Background="#FFDDDDDD" Click="UpdateTariffBtn_Click"/>
+                            <Button Name="DeleteTariffBtn" Content="Удалить тариф" Height="26" Margin="5,3,5,8" Background="#FFDDDDDD" Click="DeleteTariffBtn_Click"/>
+
+                            <Separator Margin="10,3,10,3" Background="#CCCCCC"/>
+
+                            <TextBlock Text="ОБОРУДОВАНИЕ (Equipment)" FontWeight="Bold" TextAlignment="Center" Margin="5,5,5,3" Foreground="#333333"/>
+                            <TextBlock Text="Категория:" Margin="5,3,5,0"/>
+                            <TextBox Name="EqCategoryTxt" Margin="5"/>
+                            <TextBlock Text="Модель:" Margin="5,3,5,0"/>
+                            <TextBox Name="EqModelTxt" Margin="5"/>
+                            <TextBlock Text="Серийный номер:" Margin="5,3,5,0"/>
+                            <TextBox Name="EqSerialTxt" Margin="5"/>
+                            <TextBlock Text="Цена проката/час (&gt;= 0):" Margin="5,3,5,0"/>
+                            <TextBox Name="EqPriceTxt" Margin="5"/>
+                            <TextBlock Text="Состояние:" Margin="5,3,5,0"/>
+                            <ComboBox Name="EqStatusCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Исправно"/>
+                                <ComboBoxItem Content="Требует ТО"/>
+                                <ComboBoxItem Content="В ремонте"/>
+                            </ComboBox>
+                            <Button Name="AddEqBtn" Content="Добавить оборудование" Height="26" Margin="5,5,5,0" Click="AddEqBtn_Click"/>
+                            <Button Name="UpdateEqBtn" Content="Сохранить оборудование" Height="26" Margin="5,3,5,0" Background="#FFDDDDDD" Click="UpdateEqBtn_Click"/>
+                            <Button Name="DeleteEqBtn" Content="Удалить оборудование" Height="26" Margin="5,3,5,10" Background="#FFDDDDDD" Click="DeleteEqBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 7. СОТРУДНИКИ (Staff) -->
+            <TabItem Header="Сотрудники">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Name="LoadStaffBtn" Content="Загрузить сотрудников" Width="180" Height="30" HorizontalAlignment="Left" Margin="0,5,0,5" Click="LoadStaffBtn_Click"/>
+                        <TextBlock Grid.Row="1" Text="Сотрудники (Staff):" FontWeight="Bold" Margin="0,2,0,4"/>
+                        <DataGrid Grid.Row="2" Name="StaffDataGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,0,0,5" SelectionMode="Single" SelectionChanged="StaffDataGrid_SelectionChanged"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Background="#F0F0F0">
+                            <TextBlock Text="СОТРУДНИК (Staff)" FontWeight="Bold" TextAlignment="Center" Margin="5,10,5,5" Foreground="#333333"/>
+                            <TextBlock Text="ФИО:" Margin="5,4,5,0"/>
+                            <TextBox Name="StaffFullNameTxt" Margin="5"/>
+
+                            <TextBlock Text="Телефон:" Margin="5,4,5,0"/>
+                            <TextBox Name="StaffPhoneTxt" Margin="5"/>
+
+                            <TextBlock Text="Должность:" Margin="5,4,5,0"/>
+                            <ComboBox Name="StaffPositionCmb" Margin="5" SelectedIndex="0">
+                                <ComboBoxItem Content="Администратор"/>
+                                <ComboBoxItem Content="Звукорежиссер"/>
+                                <ComboBoxItem Content="Старший звукорежиссер"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Специализация (необяз.):" Margin="5,4,5,0"/>
+                            <TextBox Name="StaffSpecTxt" Margin="5"/>
+
+                            <Button Name="AddStaffBtn" Content="Добавить сотрудника" Height="30" Margin="5,10,5,0" Click="AddStaffBtn_Click"/>
+                            <Button Name="UpdateStaffBtn" Content="Сохранить сотрудника" Height="30" Margin="5,5,5,0" Background="#FFDDDDDD" Click="UpdateStaffBtn_Click"/>
+                            <Button Name="DeleteStaffBtn" Content="Удалить сотрудника" Height="30" Margin="5,5,5,10" Background="#FFDDDDDD" Click="DeleteStaffBtn_Click"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

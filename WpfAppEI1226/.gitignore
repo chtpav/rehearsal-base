@@ -1,0 +1,10 @@
+(
+echo .vs/
+echo **/bin/
+echo **/obj/
+echo **/.vs/
+echo *.user
+echo *.suo
+echo *.cache
+echo *.log
+) > .gitignore
